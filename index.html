@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Animals</title>
+    <!-- Load Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased text-slate-800 m-0 p-0">
+
+    <!-- 
+      Outer Wrapper simulating a full-page photographic ocean border:
+      Uses a high-resolution ocean background image with generous responsive padding 
+      (p-4 sm:p-8 md:p-12 lg:p-16) so the ocean surrounds the inner card like a thick picture frame.
+    -->
+    <div class="min-h-screen w-full bg-cover bg-center bg-fixed bg-no-repeat bg-cyan-900 p-4 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-center items-center"
+         style="background-image: linear-gradient(rgba(8, 51, 68, 0.25), rgba(8, 51, 68, 0.35)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80');">
+
+        <!-- Inner Content Card framed by the ocean border -->
+        <main class="w-full max-w-5xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/60 px-6 py-12 sm:px-12 sm:py-16 md:px-16 md:py-20">
+            
+            <!-- Header Section with Large, Bold, Centered 'Marine animals' Heading -->
+            <header class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="inline-block px-4 py-1.5 mb-4 text-xs sm:text-sm font-semibold tracking-wider text-cyan-800 uppercase bg-cyan-100 rounded-full">
+                    Ocean Biodiversity &amp; Conservation
+                </span>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 text-center mb-6">
+                    Marine animals
+                </h1>
+                
+                <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed">
+                    Beneath the waves lies a vibrant world teeming with extraordinary creatures. From sunlit coral reefs to the mysterious midnight zone, marine animals shape the health of our blue planet.
+                </p>
+            </header>
+
+            <!-- Featured Marine Life Grid -->
+            <section aria-label="Ecological Groups of Marine Life" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
+                
+                <!-- Card 1: Plankton -->
+                <button type="button"
+                        id="card-plankton"
+                        onclick="selectMarineGroup('plankton')"
+                        aria-pressed="true"
+                        class="marine-card group text-left cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border-2 border-cyan-600 ring-4 ring-cyan-500/15 shadow-md hover:shadow-xl hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-cyan-500/40 active:scale-[0.99] transition-all duration-300 flex flex-col">
+                    <div class="h-48 w-full overflow-hidden bg-cyan-900 relative">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" 
+                             alt="Bioluminescent ocean waves glowing with microscopic plankton" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/0e7490/ffffff?text=Plankton';">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 text-xs font-semibold bg-white/90 text-cyan-900 rounded-full shadow-sm">
+                            Drifters
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">Plankton</h2>
+                            <span class="text-xs font-semibold text-cyan-700 group-hover:translate-x-0.5 transition-transform">Explore &rarr;</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-1">
+                            Microscopic and small organisms—such as phytoplankton and zooplankton—that drift with ocean currents and form the foundation of the marine food web.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Card 2: Nekton -->
+                <button type="button"
+                        id="card-nekton"
+                        onclick="selectMarineGroup('nekton')"
+                        aria-pressed="false"
+                        class="marine-card group text-left cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border-2 border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-cyan-400 focus:outline-none focus:ring-4 focus:ring-cyan-500/40 active:scale-[0.99] transition-all duration-300 flex flex-col">
+                    <div class="h-48 w-full overflow-hidden bg-cyan-900 relative">
+                        <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?auto=format&fit=crop&w=800&q=80" 
+                             alt="Dolphin actively swimming through clear blue ocean water" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/0e7490/ffffff?text=Nekton';">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 text-xs font-semibold bg-white/90 text-cyan-900 rounded-full shadow-sm">
+                            Swimmers
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">Nekton</h2>
+                            <span class="text-xs font-semibold text-cyan-700 group-hover:translate-x-0.5 transition-transform">Explore &rarr;</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-1">
+                            Actively swimming aquatic animals—including fish, whales, sea turtles, and squid—capable of moving independently of ocean currents.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Card 3: Benthos -->
+                <button type="button"
+                        id="card-benthos"
+                        onclick="selectMarineGroup('benthos')"
+                        aria-pressed="false"
+                        class="marine-card group text-left cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border-2 border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-cyan-400 focus:outline-none focus:ring-4 focus:ring-cyan-500/40 active:scale-[0.99] transition-all duration-300 flex flex-col">
+                    <div class="h-48 w-full overflow-hidden bg-cyan-900 relative">
+                        <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=800&q=80" 
+                             alt="Vibrant corals and sea floor dwellers on the ocean bed" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/0e7490/ffffff?text=Benthos';">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 text-xs font-semibold bg-white/90 text-cyan-900 rounded-full shadow-sm">
+                            Bottom Dwellers
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-xl font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">Benthos</h2>
+                            <span class="text-xs font-semibold text-cyan-700 group-hover:translate-x-0.5 transition-transform">Explore &rarr;</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-1">
+                            Organisms that live on, in, or near the seabed—such as crabs, starfish, clams, and corals—anchoring seafloor ecosystems.
+                        </p>
+                    </div>
+                </button>
+
+            </section>
+
+            <!-- Interactive Ecological Group Detail Panel -->
+            <section id="marine-detail-panel" aria-live="polite" class="bg-gradient-to-br from-cyan-50 via-white to-sky-50 border border-cyan-200 rounded-2xl p-6 sm:p-8 mb-10 shadow-inner transition-all duration-300">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-cyan-200/70">
+                    <div>
+                        <span id="detail-badge" class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-cyan-800 bg-cyan-100 rounded-full mb-2">
+                            Ecological Group • Pelagic Drifters
+                        </span>
+                        <h3 id="detail-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Plankton
+                        </h3>
+                    </div>
+                    <div class="bg-white px-4 py-2.5 rounded-xl border border-cyan-100 shadow-sm">
+                        <span class="block text-xs font-semibold uppercase tracking-wide text-slate-400">Primary Habitat Zone</span>
+                        <span id="detail-habitat" class="text-sm sm:text-base font-bold text-cyan-900">Sunlit Epipelagic (Surface) Zone</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Ecological Group Description -->
+                <div class="space-y-4 mb-8">
+                    <p id="detail-description" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Derived from the Greek word "planktos" meaning "drifter," plankton are a vast, diverse collection of organisms that live suspended in the water column and are carried along by ocean currents, tides, and winds because they cannot swim strongly enough against horizontal water movement.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                        <div class="bg-white/90 rounded-xl p-4 border border-cyan-100 shadow-sm">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-800 mb-1.5">How They Move &amp; Live</h4>
+                            <p id="detail-lifestyle" class="text-slate-600 text-sm leading-relaxed">
+                                While unable to swim against major currents, many planktonic organisms regulate their buoyancy using oil droplets, gas vesicles, or feathery appendages, and millions undertake diel vertical migration—rising toward the surface at night to feed and sinking by day to avoid predators.
+                            </p>
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-cyan-100 shadow-sm">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-800 mb-1.5">Ecological Role in the Ocean</h4>
+                            <p id="detail-role" class="text-slate-600 text-sm leading-relaxed">
+                                Plankton form the living foundation of almost every marine food web. Photosynthetic phytoplankton produce roughly half of Earth's oxygen and sequester massive amounts of carbon dioxide, while zooplankton transfer that solar energy to fish, whales, and seabirds.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Species Linked to Selected Group -->
+                <div>
+                    <h4 id="species-section-heading" class="text-lg sm:text-xl font-extrabold text-slate-900 mb-5">
+                        Representative Plankton Species
+                    </h4>
+
+                    <div id="detail-species-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Species cards populated on load and on card click -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ocean Zones Summary Banner -->
+            <section class="bg-cyan-50/90 border border-cyan-200/80 rounded-2xl p-6 sm:p-8 text-center">
+                <h3 class="text-lg sm:text-xl font-bold text-cyan-950 mb-2">
+                    Protecting Our Blue Planet
+                </h3>
+                <p class="text-sm sm:text-base text-cyan-900/80 max-w-2xl mx-auto">
+                    Over 70% of Earth's surface is covered by ocean waters, producing more than half of the oxygen we breathe and regulating global climate patterns.
+                </p>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Structured ecological data and species profiles for Plankton, Nekton, and Benthos
+        const marineGroups = {
+            plankton: {
+                badge: "Ecological Group • Pelagic Drifters",
+                title: "Plankton",
+                habitat: "Sunlit Epipelagic (Surface) Zone",
+                description: "Derived from the Greek word \"planktos\" meaning \"drifter,\" plankton are a vast, diverse collection of organisms that live suspended in the water column and are carried along by ocean currents, tides, and winds because they cannot swim strongly enough against horizontal water movement. They range from microscopic bacteria and single-celled algae to larger gelatinous drifters.",
+                lifestyle: "While unable to swim against major ocean currents, many planktonic organisms regulate their buoyancy using oil droplets, gas-filled floats, or long spines that increase drag. Billions also perform diel vertical migration—rising toward sunlit surface waters at night to feed and sinking into darker depths during the day to evade predators.",
+                role: "Plankton form the essential living foundation of nearly all marine food webs. Plant-like phytoplankton harness sunlight to generate roughly 50% of Earth's oxygen and drive the biological carbon pump, while animal-like zooplankton consume phytoplankton and transfer that energy up to fish, seabirds, and baleen whales.",
+                species: [
+                    {
+                        name: "Antarctic Krill",
+                        scientificName: "Euphausia superba",
+                        category: "Zooplankton • Crustacean",
+                        summary: "Small, shrimp-like crustaceans roughly 6 cm long that congregate in dense, shimmering super-swarms across the Southern Ocean.",
+                        adaptations: "Equipped with specialized feathery feeding baskets on their front legs to strain microscopic algae from the water, plus bioluminescent organs along their undersides.",
+                        whyGroup: "Although krill can paddle short distances and migrate vertically, they lack the swimming power to overcome large-scale Southern Ocean currents, classifying them as macro-zooplankton."
+                    },
+                    {
+                        name: "Calanoid Copepod",
+                        scientificName: "Calanus finmarchicus",
+                        category: "Zooplankton • Crustacean",
+                        summary: "Rice-grain-sized crustaceans that are among the most abundant multicellular animals on Earth, dominating subpolar and temperate seas.",
+                        adaptations: "Feature extra-long, sensory first antennae that detect water disturbances from predators and act like parachutes to slow their sinking rate, alongside an energy-rich lipid sac for overwintering.",
+                        whyGroup: "Their tiny size and high drag keep them suspended in the water column, drifting passively with prevailing currents while grazing on phytoplankton."
+                    },
+                    {
+                        name: "Moon Jellyfish",
+                        scientificName: "Aurelia aurita",
+                        category: "Macro-Zooplankton • Cnidarian",
+                        summary: "Translucent, saucer-shaped jellyfish recognized by the four horseshoe-shaped gonads visible through the top of their bell.",
+                        adaptations: "Possess a soft, water-rich gelatinous bell that provides neutral buoyancy and delicate marginal tentacles coated in mucus and mild stinging cells (nematocysts) to trap small plankton.",
+                        whyGroup: "Even though moon jellies pulse their bells to maintain position or move gently upward, they cannot swim against tides or ocean currents, making them classic macroplankton."
+                    },
+                    {
+                        name: "Sea Sparkle",
+                        scientificName: "Noctiluca scintillans",
+                        category: "Protist Plankton • Dinoflagellate",
+                        summary: "Single-celled, balloon-like marine organisms famous for illuminating breaking waves and ship wakes with electric-blue bioluminescence.",
+                        adaptations: "Maintain buoyancy via an ammonia-rich central vacuole, use a whip-like tentacle to engulf diatoms and fish eggs, and trigger a luciferin-luciferase chemical flash when disturbed.",
+                        whyGroup: "Completely at the mercy of surface winds and coastal currents, they often accumulate in glowing blooms wherever water circulation concentrates them."
+                    },
+                    {
+                        name: "Marine Diatoms",
+                        scientificName: "Chaetoceros & Thalassiosira spp.",
+                        category: "Phytoplankton • Silica Algae",
+                        summary: "Microscopic single-celled photosynthetic algae encased in intricate, glass-like silica cell walls (frustules) that thrive in nutrient-rich waters.",
+                        adaptations: "Form long chains and radiate delicate silica spines to increase surface area and slow sinking, keeping them suspended in the sunlit euphotic zone.",
+                        whyGroup: "Lacking flagella or swimming appendages, diatoms drift passively with upwelling currents while generating roughly 20% of Earth's oxygen."
+                    },
+                    {
+                        name: "Sea Butterfly",
+                        scientificName: "Limacina helicina",
+                        category: "Holoplankton • Pelagic Sea Snail",
+                        summary: "Tiny, free-swimming pelagic sea snails with delicate, translucent spiral shells that spend their entire lives suspended in open ocean waters.",
+                        adaptations: "Their muscular foot has evolved into two wing-like parapodia that flap gracefully through the water, alongside a mucous web used to trap microalgae.",
+                        whyGroup: "Unlike bottom-dwelling snails, sea butterflies never settle on the seafloor and are carried across polar and temperate oceans by major currents."
+                    },
+                    {
+                        name: "By-the-Wind Sailor",
+                        scientificName: "Velella velella",
+                        category: "Pleuston / Macroplankton • Hydrozoan",
+                        summary: "Deep-blue, oval colonial hydrozoans featuring a stiff, translucent triangular sail that catches surface breezes across open ocean basins.",
+                        adaptations: "Possess a chitinous, air-filled float topped with an angled sail and hang short, stinging tentacles beneath to capture fish eggs and copepods.",
+                        whyGroup: "Unable to swim, they drift entirely at the mercy of surface winds and ocean currents at the air-sea interface."
+                    },
+                    {
+                        name: "Zoea Crab Larva",
+                        scientificName: "Carcinus maenas (Larval Stage)",
+                        category: "Meroplankton • Crustacean Larva",
+                        summary: "The microscopic, spiky larval stage of coastal crabs that spends weeks drifting in open coastal waters before settling onto the seabed.",
+                        adaptations: "Feature prominent dorsal and rostral spines that deter small predators and increase hydrodynamic drag to prevent sinking into dark depths.",
+                        whyGroup: "As meroplankton ('temporary drifters'), crab larvae rely on tidal and coastal currents for dispersal before metamorphosing into benthic adults."
+                    }
+                ]
+            },
+            nekton: {
+                badge: "Ecological Group • Active Swimmers",
+                title: "Nekton",
+                habitat: "Open Water Column (Surface to Deep Sea)",
+                description: "Coined from the Greek word for \"swimming,\" nekton encompasses all aquatic animals capable of propelling themselves freely, purposefully, and powerfully against ocean currents. Unlike drifters or bottom-dwellers, nektonic animals control their horizontal and vertical trajectories across the open ocean.",
+                lifestyle: "Equipped with streamlined hydrofoil bodies, powerful axial muscles, fins, flippers, or high-pressure jet propulsion, nektonic species actively pursue prey, evade predators, and navigate across entire ocean basins to reach seasonal feeding and breeding grounds.",
+                role: "Nekton occupy the middle and upper trophic levels of marine ecosystems as active grazers, mid-water predators, and apex hunters. By migrating across depth zones and latitudes, they redistribute vital nutrients throughout the ocean and keep prey populations balanced.",
+                species: [
+                    {
+                        name: "Atlantic Bluefin Tuna",
+                        scientificName: "Thunnus thynnus",
+                        category: "Bony Fish • Apex Pelagic Predator",
+                        summary: "Massive, torpedo-shaped fish capable of crossing the entire Atlantic Ocean in just a few weeks and reaching bursts over 70 km/h.",
+                        adaptations: "Possess retractable fins that tuck into body grooves, crescent-shaped tails for high-efficiency thrust, and specialized counter-current heat exchangers that keep their swimming muscles warmer than the surrounding sea.",
+                        whyGroup: "Built for continuous, high-speed open-ocean locomotion, bluefin tuna effortlessly slice through strong oceanic currents."
+                    },
+                    {
+                        name: "Humpback Whale",
+                        scientificName: "Megaptera novaeangliae",
+                        category: "Marine Mammal • Baleen Cetacean",
+                        summary: "Acrobatic baleen whales renowned for their complex songs, bubble-net feeding cooperation, and annual migrations spanning up to 8,000 km.",
+                        adaptations: "Feature ultra-long pectoral flippers with bumpy tubercles that enhance hydrodynamic lift during tight turns, pleated throat grooves that expand to engulf huge volumes of water, and keratin baleen plates to filter krill and small fish.",
+                        whyGroup: "Using powerful vertical strokes of their broad tail flukes, humpbacks navigate deliberately between polar feeding waters and tropical breeding sanctuaries regardless of current direction."
+                    },
+                    {
+                        name: "Humboldt Squid",
+                        scientificName: "Dosidicus gigas",
+                        category: "Cephalopod • Deep-Pelagic Mollusk",
+                        summary: "Intelligent, fast-moving predatory squid inhabiting the eastern Pacific Ocean that hunt cooperatively in schools of hundreds.",
+                        adaptations: "Propel themselves rapidly via muscular mantle jet propulsion and triangular stabilizing fins, while using color-changing chromatophores to communicate and two toothed feeding tentacles to capture prey.",
+                        whyGroup: "Capable of rapid bursts of speed and daily vertical migrations from deep twilight waters to the surface, they actively command their position in the water column."
+                    },
+                    {
+                        name: "Leatherback Sea Turtle",
+                        scientificName: "Dermochelys coriacea",
+                        category: "Marine Reptile • Pelagic Migrant",
+                        summary: "The largest living sea turtle species, distinguished by a flexible, leathery carapace rather than a hard bony shell.",
+                        adaptations: "Sport hydrodynamic teardrop shells with seven longitudinal ridges, paddle-like front flippers spanning up to 2.7 meters, and specialized thermal adaptations that let them dive over 1,000 meters into frigid waters to hunt jellyfish.",
+                        whyGroup: "Designed for tireless oceanic cruising, leatherbacks swim thousands of kilometers across open ocean basins against prevailing currents."
+                    },
+                    {
+                        name: "Great White Shark",
+                        scientificName: "Carcharodon carcharias",
+                        category: "Cartilaginous Fish • Apex Predator",
+                        summary: "Iconic, powerful mackerel sharks found in coastal and offshore temperate waters across all major oceans.",
+                        adaptations: "Combine a lightweight cartilaginous skeleton, oil-rich liver for buoyancy, dermal denticles that reduce water drag, and electroreceptive organs (ampullae of Lorenzini) to detect prey.",
+                        whyGroup: "Propelled by a stiff, crescent-shaped caudal fin and regional endothermy, great whites cruise thousands of miles across open ocean basins independently of currents."
+                    },
+                    {
+                        name: "Oceanic Manta Ray",
+                        scientificName: "Mobula birostris",
+                        category: "Cartilaginous Fish • Filter-Feeding Swimmer",
+                        summary: "Gentle giants of the open ocean with wingspans reaching up to 7 meters that glide effortlessly through tropical and subtropical waters.",
+                        adaptations: "Use enlarged pectoral fins for underwater 'flight,' forward-pointing cephalic lobes to funnel plankton into their mouths, and specialized gill plates to strain food.",
+                        whyGroup: "Unlike bottom-dwelling stingrays, oceanic manta rays swim continuously through the pelagic water column, migrating long distances against ocean currents."
+                    },
+                    {
+                        name: "Bottlenose Dolphin",
+                        scientificName: "Tursiops truncatus",
+                        category: "Marine Mammal • Toothed Cetacean",
+                        summary: "Highly social, agile marine mammals known for complex pod coordination, acrobatics, and sophisticated biosonar.",
+                        adaptations: "Feature sleek fusiform bodies, powerful horizontal tail flukes capable of speeds over 30 km/h, and a fatty melon organ that focuses echolocation clicks to locate fish.",
+                        whyGroup: "Active, intelligent swimmers that patrol coastal and offshore waters in all directions, easily maneuvering through strong tides and currents."
+                    },
+                    {
+                        name: "Emperor Penguin",
+                        scientificName: "Aptenodytes forsteri",
+                        category: "Marine Bird • Flightless Diving Swimmer",
+                        summary: "The tallest and heaviest of all living penguin species, uniquely adapted for deep, sustained foraging beneath Antarctic sea ice.",
+                        adaptations: "Solid, dense bones reduce buoyancy for diving over 500 meters, rigid flipper-like wings generate thrust on both upstroke and downstroke, and dense plumage traps insulating air.",
+                        whyGroup: "Though birds, emperor penguins spend most of their lives hunting in the Southern Ocean as high-speed pelagic swimmers capable of outmaneuvering swift currents and prey."
+                    }
+                ]
+            },
+            benthos: {
+                badge: "Ecological Group • Seafloor Dwellers",
+                title: "Benthos",
+                habitat: "Benthic Zone (Intertidal Reefs to Abyssal Plain)",
+                description: "Named after the Greek word \"benthos\" meaning \"depth of the sea,\" benthic organisms live in, on, or immediately above the ocean floor. This group spans sunlit rocky tide pools, sandy continental shelves, vibrant tropical coral reefs, and pitch-black abyssal plains miles beneath the surface.",
+                lifestyle: "Benthic animals either anchor permanently to hard substrates (sessile benthos), burrow beneath mud and sand (infauna), or crawl, walk, and hover directly over the seabed (epifauna), feeding on sinking organic matter, filtering suspended particles, or preying on neighbors.",
+                role: "Benthos serve as the ocean's ecosystem engineers and nutrient recyclers. Reef-building corals and oyster beds construct complex three-dimensional habitats that shelter thousands of species, while deposit feeders and scavengers break down detritus to return nutrients to the water.",
+                species: [
+                    {
+                        name: "Staghorn Coral",
+                        scientificName: "Acropora cervicornis",
+                        category: "Sessile Benthos • Stony Coral",
+                        summary: "A fast-growing, branching reef-building coral whose antler-like limestone skeletons form dense underwater thickets in clear shallow seas.",
+                        adaptations: "Secrete rigid calcium carbonate skeletons anchored firmly to the seabed and host symbiotic photosynthetic algae (zooxanthellae) inside their tissues to fuel rapid skeletal growth.",
+                        whyGroup: "Permanently cemented to the ocean floor, staghorn coral exemplifies sessile benthos while creating vital seafloor shelter for reef fish and invertebrates."
+                    },
+                    {
+                        name: "Ochre Sea Star",
+                        scientificName: "Pisaster ochraceus",
+                        category: "Mobile Epifauna • Echinoderm",
+                        summary: "A vibrant purple or orange keystone predator native to rocky Pacific coastlines that shapes entire intertidal mussel communities.",
+                        adaptations: "Operates hundreds of hydraulic suction-cup tube feet via a water vascular system to cling tightly against crashing waves and pry open tightly sealed mussel shells.",
+                        whyGroup: "Crawling directly across rocky substrates and never swimming in the open water column, it is a classic mobile seafloor dweller."
+                    },
+                    {
+                        name: "Giant Pacific Octopus",
+                        scientificName: "Enteroctopus dofleini",
+                        category: "Mobile Epifauna • Benthic Cephalopod",
+                        summary: "A highly intelligent, solitary cephalopod that makes its den in rocky seafloor crevices and kelp forests of the North Pacific.",
+                        adaptations: "Uses eight flexible arms lined with sensitive suction cups to walk across uneven rocks and manipulate shells, paired with instant skin camouflage (chromatophores and papillae) to blend into seafloor gravel.",
+                        whyGroup: "Although capable of short escape jets, it spends virtually its entire adult life crawling along the bottom, hunting crabs and clams from a benthic den."
+                    },
+                    {
+                        name: "Giant Clam",
+                        scientificName: "Tridacna gigas",
+                        category: "Sessile Benthos • Bivalve Mollusk",
+                        summary: "The largest living bivalve mollusk, resting on sunlit coral reef flats and growing over a meter across and more than 200 kilograms.",
+                        adaptations: "Uses its immense shell weight to stay anchored on the reef floor, filters plankton through large siphons, and farms symbiotic algae within its iridescent, wavy mantle tissue.",
+                        whyGroup: "Stationary on the coral reef substrate throughout adulthood, the giant clam is an iconic benthic filter feeder and habitat builder."
+                    },
+                    {
+                        name: "American Lobster",
+                        scientificName: "Homarus americanus",
+                        category: "Mobile Epifauna • Decapod Crustacean",
+                        summary: "A heavy-bodied, clawed crustacean inhabiting cold, rocky Atlantic seabeds from shallow coastal ledges down to the continental slope.",
+                        adaptations: "Equipped with four pairs of walking legs, an asymmetrical pair of crushing and cutting claws, and long sensory antennae to navigate dark seafloor crevices.",
+                        whyGroup: "Walks directly across the ocean floor foraging on crabs, mollusks, and sea urchins, spending its adult life firmly tied to the benthic substrate."
+                    },
+                    {
+                        name: "Purple Sea Urchin",
+                        scientificName: "Strongylocentrotus purpuratus",
+                        category: "Mobile Epifauna • Echinoderm",
+                        summary: "A spiky, spherical echinoderm found along rocky intertidal zones and kelp forests of the eastern Pacific Ocean.",
+                        adaptations: "Protected by a rigid calcareous test covered in movable spines and tube feet, and equipped with a five-toothed jaw structure (Aristotle's lantern) for scraping kelp.",
+                        whyGroup: "Clings to and grazes directly along rocky reefs, sometimes boring shallow pits into stone to withstand pounding surf."
+                    },
+                    {
+                        name: "Giant Tube Worm",
+                        scientificName: "Riftia pachyptila",
+                        category: "Sessile Benthos • Deep-Sea Annelid",
+                        summary: "Remarkable deep-sea worms up to 2 meters tall that cluster around scorching hydrothermal vents on the abyssal ocean floor.",
+                        adaptations: "Lack a digestive tract and instead house chemosynthetic bacteria in a specialized organ (trophosome) that convert hydrogen sulfide from vent fluids into organic energy.",
+                        whyGroup: "Anchored inside tough chitinous tubes fixed to volcanic seafloor vents, they form the foundation of deep-sea benthic vent ecosystems."
+                    },
+                    {
+                        name: "Peacock Mantis Shrimp",
+                        scientificName: "Odontodactylus scyllarus",
+                        category: "Infauna / Epifauna • Stomatopod",
+                        summary: "A brilliantly colored, aggressive crustacean that excavates U-shaped burrows in sandy and rubble seabeds of the Indo-Pacific.",
+                        adaptations: "Possesses spring-loaded raptorial clubs capable of striking with bullet-like acceleration to smash snail shells, alongside trinocular compound eyes that detect polarized light.",
+                        whyGroup: "Lives inside seafloor burrows and hunts along the reef floor, rarely leaving contact with the benthic substrate."
+                    }
+                ]
+            }
+        };
+
+        /**
+         * Updates the active card styling and populates the detail panel
+         * with group descriptions and all 8 species breakdowns for the selected group.
+         */
+        function selectMarineGroup(groupKey) {
+            const data = marineGroups[groupKey];
+            if (!data) return;
+
+            // Update card visual active states and accessibility attributes
+            const cardKeys = ['plankton', 'nekton', 'benthos'];
+            cardKeys.forEach((key) => {
+                const card = document.getElementById(`card-${key}`);
+                const isSelected = key === groupKey;
+                card.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+                if (isSelected) {
+                    card.classList.remove('border-slate-200/80', 'shadow-sm');
+                    card.classList.add('border-cyan-600', 'ring-4', 'ring-cyan-500/15', 'shadow-md');
+                } else {
+                    card.classList.remove('border-cyan-600', 'ring-4', 'ring-cyan-500/15', 'shadow-md');
+                    card.classList.add('border-slate-200/80', 'shadow-sm');
+                }
+            });
+
+            // Populate group overview and ecological descriptions
+            document.getElementById('detail-badge').textContent = data.badge;
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-habitat').textContent = data.habitat;
+            document.getElementById('detail-description').textContent = data.description;
+            document.getElementById('detail-lifestyle').textContent = data.lifestyle;
+            document.getElementById('detail-role').textContent = data.role;
+            document.getElementById('species-section-heading').textContent = `Representative ${data.title} Species`;
+
+            // Render all 8 detailed species cards linked to the selected ecological group
+            const speciesContainer = document.getElementById('detail-species-list');
+            speciesContainer.innerHTML = data.species
+                .map((sp) => `
+                    <article class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm hover:border-cyan-300 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                                <div>
+                                    <h5 class="text-base sm:text-lg font-bold text-slate-900">${sp.name}</h5>
+                                    <p class="text-xs italic text-slate-500">${sp.scientificName}</p>
+                                </div>
+                                <span class="px-2.5 py-0.5 text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200/80 rounded-full">
+                                    ${sp.category}
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                ${sp.summary}
+                            </p>
+                        </div>
+                        <div class="space-y-2 pt-3 border-t border-slate-100 text-xs sm:text-sm">
+                            <p class="text-slate-600 leading-relaxed">
+                                <span class="font-semibold text-slate-800">Key Adaptations:</span> ${sp.adaptations}
+                            </p>
+                            <p class="text-cyan-900 bg-cyan-50/70 rounded-lg p-2.5 leading-relaxed">
+                                <span class="font-semibold text-cyan-950">Why it's ${data.title}:</span> ${sp.whyGroup}
+                            </p>
+                        </div>
+                    </article>
+                `)
+                .join('');
+        }
+
+        // Initialize default group selection (Plankton) when the DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            selectMarineGroup('plankton');
+        });
+    </script>
+
+</body>
+</html>
